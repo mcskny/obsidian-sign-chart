@@ -1,7 +1,7 @@
 {
   "id": "sign-chart",
   "name": "Sign Chart",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "Render textbook-style sign charts and variation tables from code blocks, with an automatic mode for polynomial and rational functions.",
   "author": "Muhammed Ali Coşkun",

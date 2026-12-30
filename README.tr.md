@@ -110,8 +110,8 @@ Değiştiriciler birleştirilebilir: `0 [double, inflection]`. ∪/∩ hücreler
 
 ## 4. Komutlar ve ayarlar
 
-- **Insert Sign Chart template** — imlecin olduğu yere düzenlenebilir bir şablon ekler.
-- **Insert automatic Sign Chart (from a function)** — `auto:` şablonu ekler.
+- **Insert template** — imlecin olduğu yere düzenlenebilir bir şablon ekler.
+- **Insert automatic chart from a function** — `auto:` şablonu ekler.
 - **Insert convexity / concavity chart (konveks / konkav)** — bükeylik şablonu ekler.
 - **Tıkla-düzenle** — elle yazılmış tablolarda bir `+`/`−` işaretine veya oka tıklamak onu değiştirir
   ve nottaki kod bloğunu günceller (`+ ↔ −`, `up → down → const`).

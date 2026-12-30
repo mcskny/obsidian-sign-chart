@@ -54,15 +54,15 @@ function parseShow(items: string[] | undefined): ShowItem[] {
 	return items.map((raw) => {
 		const t = raw.trim().toLowerCase().replace(/\s+/g, "");
 		if (["var", "variation", "değişim", "degisim", "table", "tablo", "behaviour", "behavior"].includes(t)) {
-			return { kind: "variation" } as ShowItem;
+			return { kind: "variation" };
 		}
-		if (CONCAVITY_WORDS.includes(t)) return { kind: "concavity" } as ShowItem;
+		if (CONCAVITY_WORDS.includes(t)) return { kind: "concavity" };
 		const m = /^[a-z]*('*|′*|″)(\(.*\))?$/.exec(t);
 		if (!m) throw new SignChartSyntaxError(`Unknown "show" item "${raw}". Use f, f', f'', conc or var.`);
 		const marks = m[1];
 		const order = marks === "″" ? 2 : marks.length;
 		if (order > 2) throw new SignChartSyntaxError(`"show" supports up to the second derivative (f'').`);
-		return { kind: "sign", order } as ShowItem;
+		return { kind: "sign", order };
 	});
 }
 

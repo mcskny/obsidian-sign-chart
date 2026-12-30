@@ -81,19 +81,19 @@ export default class SignChartPlugin extends Plugin {
 		this.registerMarkdownCodeBlockProcessor("sign-chart", (source, el, ctx) => this.process(source, el, ctx));
 
 		this.addCommand({
-			id: "insert-sign-chart-template",
-			name: "Insert Sign Chart template",
+			id: "insert-template",
+			name: "Insert template",
 			editorCallback: (editor: Editor) => insertBlock(editor, manualTemplate(STRINGS[this.settings.language].max)),
 		});
 
 		this.addCommand({
-			id: "insert-auto-sign-chart-template",
-			name: "Insert automatic Sign Chart (from a function)",
+			id: "insert-automatic-template",
+			name: "Insert automatic chart from a function",
 			editorCallback: (editor: Editor) => insertBlock(editor, AUTO_TEMPLATE),
 		});
 
 		this.addCommand({
-			id: "insert-concavity-sign-chart-template",
+			id: "insert-concavity-template",
 			name: "Insert convexity / concavity chart (konveks / konkav)",
 			editorCallback: (editor: Editor) => insertBlock(editor, CONCAVITY_TEMPLATE),
 		});

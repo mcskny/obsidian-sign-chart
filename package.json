@@ -1,6 +1,6 @@
 {
   "name": "obsidian-sign-chart",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Render textbook-style sign charts and variation tables (işaret tablosu) from sign-chart code blocks.",
   "main": "main.js",
   "scripts": {

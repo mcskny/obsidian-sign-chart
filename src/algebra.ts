@@ -57,7 +57,7 @@ export function sub(a: Poly, b: Poly): Poly {
 }
 
 export function mul(a: Poly, b: Poly): Poly {
-	const out: Poly = new Array(a.length + b.length - 1).fill(0);
+	const out: Poly = new Array<number>(a.length + b.length - 1).fill(0);
 	for (let i = 0; i < a.length; i++) {
 		for (let j = 0; j < b.length; j++) out[i + j] += a[i] * b[j];
 	}
@@ -277,7 +277,7 @@ function tokenize(src: string, variable: string): Token[] {
 		.replace(/÷/g, "/")
 		.replace(/\\cdot|\\times/g, "*")
 		.replace(/\\left|\\right/g, "")
-		.replace(/[{\[]/g, "(")
+		.replace(/[{[]/g, "(")
 		.replace(/[}\]]/g, ")");
 	s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => "^" + m.split("").map((ch) => SUPERSCRIPTS[ch]).join(""));
 	s = s.replace(/\\frac\s*\(/g, "frac(");

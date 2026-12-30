@@ -64,7 +64,7 @@ export function autoTex(text: string): string | null {
 }
 
 function mathEl(tex: string): HTMLElement {
-	const wrap = document.createElement("span");
+	const wrap = activeDocument.createElement("span");
 	wrap.className = "sc-math";
 	try {
 		wrap.appendChild(renderMath(tex, false));
@@ -81,18 +81,18 @@ export function renderRich(parent: HTMLElement, text: string): void {
 	if (!trimmed.includes("$")) {
 		const tex = autoTex(trimmed);
 		if (tex !== null) parent.appendChild(mathEl(tex));
-		else parent.appendChild(document.createTextNode(trimmed));
+		else parent.appendChild(activeDocument.createTextNode(trimmed));
 		return;
 	}
 	const re = /\$([^$]+)\$/g;
 	let last = 0;
 	let m: RegExpExecArray | null;
 	while ((m = re.exec(trimmed)) !== null) {
-		if (m.index > last) parent.appendChild(document.createTextNode(trimmed.slice(last, m.index)));
+		if (m.index > last) parent.appendChild(activeDocument.createTextNode(trimmed.slice(last, m.index)));
 		parent.appendChild(mathEl(m[1]));
 		last = m.index + m[0].length;
 	}
-	if (last < trimmed.length) parent.appendChild(document.createTextNode(trimmed.slice(last)));
+	if (last < trimmed.length) parent.appendChild(activeDocument.createTextNode(trimmed.slice(last)));
 }
 
 /* ------------------------------------------------------------------ */
@@ -100,14 +100,14 @@ export function renderRich(parent: HTMLElement, text: string): void {
 /* ------------------------------------------------------------------ */
 
 function div(cls: string, parent?: HTMLElement): HTMLDivElement {
-	const el = document.createElement("div");
+	const el = activeDocument.createElement("div");
 	el.className = cls;
 	if (parent) parent.appendChild(el);
 	return el;
 }
 
 function span(cls: string, text: string, parent: HTMLElement): HTMLSpanElement {
-	const el = document.createElement("span");
+	const el = activeDocument.createElement("span");
 	el.className = cls;
 	el.textContent = text;
 	parent.appendChild(el);
@@ -116,13 +116,13 @@ function span(cls: string, text: string, parent: HTMLElement): HTMLSpanElement {
 
 function arrowSvg(arrow: Arrow): SVGSVGElement {
 	const id = `sc-arrowhead-${++arrowCounter}`;
-	const svg = document.createElementNS(SVG_NS, "svg");
+	const svg = activeDocument.createElementNS(SVG_NS, "svg");
 	svg.setAttribute("class", `sc-arrow sc-arrow-${arrow}`);
 	svg.setAttribute("aria-label", arrow === "up" ? "increasing" : arrow === "down" ? "decreasing" : "constant");
 	svg.setAttribute("role", "img");
 
-	const defs = document.createElementNS(SVG_NS, "defs");
-	const marker = document.createElementNS(SVG_NS, "marker");
+	const defs = activeDocument.createElementNS(SVG_NS, "defs");
+	const marker = activeDocument.createElementNS(SVG_NS, "marker");
 	marker.setAttribute("id", id);
 	marker.setAttribute("viewBox", "0 0 10 10");
 	marker.setAttribute("refX", "8");
@@ -130,7 +130,7 @@ function arrowSvg(arrow: Arrow): SVGSVGElement {
 	marker.setAttribute("markerWidth", "5");
 	marker.setAttribute("markerHeight", "5");
 	marker.setAttribute("orient", "auto");
-	const head = document.createElementNS(SVG_NS, "path");
+	const head = activeDocument.createElementNS(SVG_NS, "path");
 	head.setAttribute("d", "M 0 0 L 10 5 L 0 10 z");
 	head.setAttribute("fill", "currentColor");
 	marker.appendChild(head);
@@ -138,7 +138,7 @@ function arrowSvg(arrow: Arrow): SVGSVGElement {
 	svg.appendChild(defs);
 
 	const [y1, y2] = arrow === "up" ? ["80%", "20%"] : arrow === "down" ? ["20%", "80%"] : ["50%", "50%"];
-	const line = document.createElementNS(SVG_NS, "line");
+	const line = activeDocument.createElementNS(SVG_NS, "line");
 	line.setAttribute("x1", "12%");
 	line.setAttribute("x2", "88%");
 	line.setAttribute("y1", y1);
@@ -152,7 +152,7 @@ function arrowSvg(arrow: Arrow): SVGSVGElement {
 }
 
 function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string>): SVGElementTagNameMap[K] {
-	const el = document.createElementNS(SVG_NS, tag);
+	const el = activeDocument.createElementNS(SVG_NS, tag);
 	for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
 	return el;
 }
@@ -353,7 +353,6 @@ export async function renderChart(container: HTMLElement, model: ChartModel, opt
 					renderSignCell(cell, value, isPoint, row.doubleZeros?.has(c) ?? false);
 				}
 			} else {
-				const arrow = arrows[c];
 				const spec = arrowSpecOf(value);
 				if (!isPoint && !isEnd && spec) {
 					if (spec.curve && spec.dir !== "const") cell.appendChild(curvedArrowSvg(spec.dir, spec.curve));
@@ -437,7 +436,7 @@ export function renderError(container: HTMLElement, message: string, line?: numb
 	title.textContent = `Sign chart: ${line !== undefined ? `line ${line + 1}: ` : ""}${message}`;
 	const hint = div("sc-error-hint", box);
 	hint.textContent = "Example syntax:";
-	const pre = document.createElement("pre");
+	const pre = activeDocument.createElement("pre");
 	pre.className = "sc-error-example";
 	pre.textContent = SYNTAX_HINT;
 	box.appendChild(pre);
