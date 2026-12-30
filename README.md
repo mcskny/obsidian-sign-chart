@@ -18,7 +18,8 @@ work out the derivative, roots, limits and concavity.
 
 ## Installation
 
-The plugin is not in the Obsidian community list yet.
+Open [Sign Chart in the Obsidian Community directory](https://community.obsidian.md/plugins/sign-chart) and select
+**Add to Obsidian**, or search for "Sign Chart" under **Settings → Community plugins → Browse**.
 
 **Manually**
 
