@@ -64,8 +64,7 @@ export function autoTex(text: string): string | null {
 }
 
 function mathEl(tex: string): HTMLElement {
-	const wrap = activeDocument.createElement("span");
-	wrap.className = "sc-math";
+	const wrap = createSpan({ cls: "sc-math" });
 	try {
 		wrap.appendChild(renderMath(tex, false));
 	} catch {
@@ -100,16 +99,13 @@ export function renderRich(parent: HTMLElement, text: string): void {
 /* ------------------------------------------------------------------ */
 
 function div(cls: string, parent?: HTMLElement): HTMLDivElement {
-	const el = activeDocument.createElement("div");
-	el.className = cls;
+	const el = createDiv({ cls });
 	if (parent) parent.appendChild(el);
 	return el;
 }
 
 function span(cls: string, text: string, parent: HTMLElement): HTMLSpanElement {
-	const el = activeDocument.createElement("span");
-	el.className = cls;
-	el.textContent = text;
+	const el = createSpan({ cls, text });
 	parent.appendChild(el);
 	return el;
 }
@@ -436,8 +432,6 @@ export function renderError(container: HTMLElement, message: string, line?: numb
 	title.textContent = `Sign chart: ${line !== undefined ? `line ${line + 1}: ` : ""}${message}`;
 	const hint = div("sc-error-hint", box);
 	hint.textContent = "Example syntax:";
-	const pre = activeDocument.createElement("pre");
-	pre.className = "sc-error-example";
-	pre.textContent = SYNTAX_HINT;
+	const pre = createEl("pre", { cls: "sc-error-example", text: SYNTAX_HINT });
 	box.appendChild(pre);
 }

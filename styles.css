@@ -204,7 +204,7 @@
 .sign-chart .sc-split {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	column-gap: 0.9em;
+	gap: 0 0.9em;
 	align-self: stretch;
 	width: 100%;
 }
@@ -298,8 +298,8 @@
 
 /* ---------- math ---------- */
 
-.sign-chart .sc-math mjx-container {
-	margin: 0 !important;
+.sign-chart .sc-math > .MathJax {
+	margin: 0;
 }
 
 /* ---------- click-to-edit ---------- */

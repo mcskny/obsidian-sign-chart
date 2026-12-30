@@ -6,6 +6,8 @@ import {
 	Plugin,
 	PluginSettingTab,
 	Setting,
+	SettingDefinitionControl,
+	SettingDefinitionItem,
 	TFile,
 	moment,
 } from "obsidian";
@@ -180,7 +182,7 @@ export default class SignChartPlugin extends Plugin {
 			const current = lines[targetLine];
 			if (current === undefined) return data;
 			const labelAt = current.indexOf(src.rawLabel);
-			if (labelAt < 0 || !current.slice(labelAt + src.rawLabel.length).trimStart().startsWith(":")) return data;
+			if (labelAt < 0 || !/^\s*:/.test(current.slice(labelAt + src.rawLabel.length))) return data;
 			const prefix = current.slice(0, labelAt);
 			lines[targetLine] = `${prefix}${src.rawLabel}: ${tokens.join(", ")}`;
 			applied = true;
@@ -202,66 +204,62 @@ function insertBlock(editor: Editor, template: string): void {
 	editor.setCursor({ line: firstLine, ch: editor.getLine(firstLine).length });
 }
 
+const SETTINGS: SettingDefinitionControl<keyof SignChartSettings>[] = [
+	{
+		name: "Colour signs",
+		desc: "Show + in green and − in red. Turn off for a plain black-and-white textbook look.",
+		control: { type: "toggle", key: "colorSigns" },
+	},
+	{
+		name: "Root lines",
+		desc: "Style of the vertical lines drawn under each root.",
+		control: { type: "dropdown", key: "lineStyle", options: { dashed: "Dashed", solid: "Solid" } },
+	},
+	{
+		name: "Label language",
+		desc: "Language of generated labels: Büküm N. / Maks / Min / konveks / konkav, or English.",
+		control: { type: "dropdown", key: "language", options: { tr: "Türkçe", en: "English" } },
+	},
+	{
+		name: "Click to edit",
+		desc: "Click a sign (+/−), ∪/∩ or an arrow in a rendered chart to toggle it. The code block in your note is updated.",
+		control: { type: "toggle", key: "clickToEdit" },
+	},
+];
+
+const APPLY_NOTE = "Changes apply to charts the next time they are rendered (reopen the note or switch view).";
+
 class SignChartSettingTab extends PluginSettingTab {
 	constructor(app: App, private readonly plugin: SignChartPlugin) {
 		super(app, plugin);
 	}
 
+	/** Obsidian 1.13+ renders these itself, which also makes them searchable. */
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return [...SETTINGS, { name: "Applying changes", desc: APPLY_NOTE }];
+	}
+
+	/** Obsidian before 1.13: draw the same definitions by hand. */
 	display(): void {
 		const { containerEl } = this;
+		const settings = this.plugin.settings as unknown as Record<string, unknown>;
 		containerEl.empty();
 
-		new Setting(containerEl)
-			.setName("Colour signs")
-			.setDesc("Show + in green and − in red. Turn off for a plain black-and-white textbook look.")
-			.addToggle((t) =>
-				t.setValue(this.plugin.settings.colorSigns).onChange(async (v) => {
-					this.plugin.settings.colorSigns = v;
-					await this.plugin.saveSettings();
-				})
-			);
-
-		new Setting(containerEl)
-			.setName("Root lines")
-			.setDesc("Style of the vertical lines drawn under each root.")
-			.addDropdown((d) =>
-				d
-					.addOption("dashed", "Dashed")
-					.addOption("solid", "Solid")
-					.setValue(this.plugin.settings.lineStyle)
-					.onChange(async (v) => {
-						this.plugin.settings.lineStyle = v === "solid" ? "solid" : "dashed";
-						await this.plugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName("Label language")
-			.setDesc("Language of generated labels: Büküm N. / Maks / Min / konveks / konkav, or English.")
-			.addDropdown((d) =>
-				d
-					.addOption("tr", "Türkçe")
-					.addOption("en", "English")
-					.setValue(this.plugin.settings.language)
-					.onChange(async (v) => {
-						this.plugin.settings.language = v === "en" ? "en" : "tr";
-						await this.plugin.saveSettings();
-					})
-			);
-
-		new Setting(containerEl)
-			.setName("Click to edit")
-			.setDesc("Click a sign (+/−), ∪/∩ or an arrow in a rendered chart to toggle it. The code block in your note is updated.")
-			.addToggle((t) =>
-				t.setValue(this.plugin.settings.clickToEdit).onChange(async (v) => {
-					this.plugin.settings.clickToEdit = v;
-					await this.plugin.saveSettings();
-				})
-			);
-
-		containerEl.createEl("p", {
-			text: "Changes apply to charts the next time they are rendered (reopen the note or switch view).",
-			cls: "setting-item-description",
-		});
+		for (const { name, desc, control } of SETTINGS) {
+			const row = new Setting(containerEl).setName(name).setDesc(desc ?? "");
+			const save = async (value: unknown): Promise<void> => {
+				settings[control.key] = value;
+				await this.plugin.saveSettings();
+			};
+			if (control.type === "toggle") {
+				row.addToggle((t) => t.setValue(settings[control.key] === true).onChange(save));
+			} else if (control.type === "dropdown") {
+				row.addDropdown((d) => {
+					for (const [value, label] of Object.entries(control.options)) d.addOption(value, label);
+					d.setValue(String(settings[control.key])).onChange(save);
+				});
+			}
+		}
+		containerEl.createEl("p", { text: APPLY_NOTE, cls: "setting-item-description" });
 	}
 }

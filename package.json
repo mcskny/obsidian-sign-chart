@@ -1,6 +1,6 @@
 {
   "name": "obsidian-sign-chart",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Render textbook-style sign charts and variation tables (işaret tablosu) from sign-chart code blocks.",
   "main": "main.js",
   "scripts": {
@@ -8,11 +8,16 @@
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
     "test": "node esbuild.config.mjs test && node test/run.mjs"
   },
-  "keywords": ["obsidian", "math", "calculus", "sign chart", "variation table"],
+  "keywords": [
+    "obsidian",
+    "math",
+    "calculus",
+    "sign chart",
+    "variation table"
+  ],
   "license": "GPL-3.0-only",
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "builtin-modules": "^3.3.0",
     "esbuild": "^0.21.5",
     "obsidian": "latest",
     "tslib": "^2.6.2",
