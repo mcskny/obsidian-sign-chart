@@ -1,0 +1,356 @@
+/* Sign Chart — textbook-style sign charts / variation tables */
+
+.sign-chart {
+	--sc-fg: var(--text-normal);
+	--sc-muted: var(--text-muted);
+	--sc-border: var(--background-modifier-border);
+	--sc-strong-border: var(--text-faint, var(--text-muted));
+	--sc-bg: var(--background-primary);
+	--sc-pos: var(--color-green, #2f9e44);
+	--sc-neg: var(--color-red, #e03131);
+	--sc-accent: var(--interactive-accent, var(--text-accent));
+	--sc-row-height: 2.4em;
+	--sc-var-height: 4.6em;
+
+	color: var(--sc-fg);
+	margin: 0.6em 0 1em;
+	font-variant-numeric: tabular-nums;
+}
+
+.sign-chart .sc-caption {
+	margin-bottom: 0.5em;
+	color: var(--sc-muted);
+	text-align: center;
+}
+
+.sign-chart .sc-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	padding-bottom: 2px;
+}
+
+.sign-chart .sc-grid {
+	display: grid;
+	position: relative;
+	width: 100%;
+	max-width: 46rem;
+	margin: 0 auto;
+	border: 1px solid var(--sc-border);
+	border-radius: var(--radius-s, 4px);
+	background: var(--sc-bg);
+}
+
+/* ---------- cells ---------- */
+
+.sign-chart .sc-cell {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--sc-row-height);
+	padding: 0.25em 0.35em;
+	border-bottom: 1px solid var(--sc-border);
+	white-space: nowrap;
+	line-height: 1.2;
+}
+
+.sign-chart .sc-cell.sc-last {
+	border-bottom: none;
+}
+
+.sign-chart .sc-head {
+	border-bottom: 1.5px solid var(--sc-strong-border);
+	font-weight: 600;
+}
+
+.sign-chart .sc-label {
+	justify-content: flex-start;
+	padding: 0.25em 0.8em;
+	border-right: 1.5px solid var(--sc-strong-border);
+	font-weight: 600;
+}
+
+/* Content sitting on a root line gets a background so the line passes "behind" it */
+.sign-chart .sc-point > .sc-text,
+.sign-chart .sc-point > .sc-zero,
+.sign-chart .sc-point > .sc-sign,
+.sign-chart .sc-point .sc-value > .sc-text {
+	background: var(--sc-bg);
+	padding: 0 0.15em;
+	border-radius: 3px;
+}
+
+/* ---------- signs ---------- */
+
+.sign-chart .sc-sign {
+	font-size: 1.2em;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.sign-chart.sc-colored .sc-pos {
+	color: var(--sc-pos);
+}
+
+.sign-chart.sc-colored .sc-neg {
+	color: var(--sc-neg);
+}
+
+.sign-chart .sc-zero {
+	font-weight: 600;
+	min-width: 1.35em;
+	text-align: center;
+}
+
+/* Double root: the zero is drawn inside a double ring (sign does not change) */
+.sign-chart .sc-zero.sc-zero-double {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.6em;
+	height: 1.6em;
+	padding: 0;
+	border: 3px double var(--sc-fg);
+	border-radius: 50%;
+	font-size: 0.85em;
+}
+
+.sign-chart .sc-undefined-text {
+	color: var(--sc-muted);
+}
+
+/* ---------- root lines ---------- */
+
+.sign-chart .sc-vline {
+	z-index: 0;
+	justify-self: center;
+	align-self: stretch;
+	width: 0;
+	border-left: 1px dashed var(--sc-border);
+	pointer-events: none;
+}
+
+.sign-chart.sc-lines-solid .sc-vline {
+	border-left-style: solid;
+}
+
+.sign-chart .sc-vline-double {
+	border-left-color: var(--sc-muted);
+}
+
+.sign-chart .sc-vline.sc-vline-undefined,
+.sign-chart .sc-dbar {
+	width: 5px;
+	border-left: 1.5px solid var(--sc-fg);
+	border-right: 1.5px solid var(--sc-fg);
+}
+
+/* Local "||" in a single cell when the root itself is not undefined */
+.sign-chart .sc-dbar {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+/* ---------- variation rows ---------- */
+
+.sign-chart .sc-row-variation {
+	min-height: var(--sc-var-height);
+	padding-top: 0.15em;
+	padding-bottom: 0.15em;
+}
+
+.sign-chart .sc-row-variation.sc-interval {
+	padding: 0;
+}
+
+.sign-chart .sc-arrow {
+	display: block;
+	width: 100%;
+	height: var(--sc-var-height);
+	min-width: 3em;
+	color: var(--sc-fg);
+	overflow: visible;
+}
+
+.sign-chart.sc-colored .sc-arrow-up {
+	color: var(--sc-pos);
+}
+
+.sign-chart.sc-colored .sc-arrow-down {
+	color: var(--sc-neg);
+}
+
+.sign-chart .sc-value {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	justify-content: center;
+	align-items: center;
+}
+
+.sign-chart .sc-value.sc-pos-top {
+	justify-content: flex-start;
+}
+
+.sign-chart .sc-value.sc-pos-bottom {
+	justify-content: flex-end;
+}
+
+.sign-chart .sc-split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	column-gap: 0.9em;
+	align-self: stretch;
+	width: 100%;
+}
+
+.sign-chart .sc-split > .sc-value:first-child {
+	align-items: flex-end;
+}
+
+.sign-chart .sc-split > .sc-value:last-child {
+	align-items: flex-start;
+}
+
+.sign-chart .sc-split .sc-value > .sc-text {
+	font-size: 0.9em;
+}
+
+/* ---------- convexity / concavity ---------- */
+
+.sign-chart {
+	--sc-convex: var(--color-blue, #1c7ed6);
+	--sc-concave: var(--color-orange, #e8590c);
+}
+
+.sign-chart .sc-arrow-curved {
+	min-width: 3.2em;
+}
+
+.sign-chart .sc-curve-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.1em;
+	line-height: 1;
+}
+
+.sign-chart .sc-curve {
+	width: 1.9em;
+	height: 1.05em;
+	overflow: visible;
+	color: var(--sc-fg);
+}
+
+.sign-chart .sc-curve-word {
+	font-size: 0.72em;
+	color: var(--sc-muted);
+	letter-spacing: 0.02em;
+}
+
+.sign-chart.sc-colored .sc-convex .sc-curve,
+.sign-chart.sc-colored .sc-curve.sc-convex {
+	color: var(--sc-convex);
+}
+
+.sign-chart.sc-colored .sc-concave .sc-curve,
+.sign-chart.sc-colored .sc-curve.sc-concave {
+	color: var(--sc-concave);
+}
+
+.sign-chart .sc-row-concavity {
+	min-height: 2.9em;
+}
+
+.sign-chart .sc-row-concavity.sc-point {
+	padding-left: 0.6em;
+	padding-right: 0.6em;
+}
+
+/* Inflection points: dotted accent line */
+.sign-chart .sc-vline.sc-vline-inflection {
+	border-left: 1.5px dotted var(--sc-accent);
+}
+
+.sign-chart .sc-badge {
+	display: inline-block;
+	margin: 0.15em 0;
+	padding: 0.05em 0.4em;
+	border-radius: 999px;
+	background: var(--background-modifier-hover, rgba(127, 127, 127, 0.15));
+	color: var(--sc-muted);
+	font-size: 0.68em;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.sign-chart .sc-point > .sc-badge {
+	background: var(--sc-bg);
+	border: 1px solid var(--sc-accent);
+	color: var(--sc-accent);
+}
+
+/* ---------- math ---------- */
+
+.sign-chart .sc-math mjx-container {
+	margin: 0 !important;
+}
+
+/* ---------- click-to-edit ---------- */
+
+.sign-chart .sc-clickable {
+	cursor: pointer;
+	transition: background-color 120ms ease;
+}
+
+.sign-chart .sc-clickable:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+/* ---------- errors ---------- */
+
+.sign-chart-error {
+	padding: 0.75em 1em;
+	border: 1px solid var(--background-modifier-error, var(--color-red));
+	border-left-width: 4px;
+	border-radius: var(--radius-s, 4px);
+	background: var(--background-secondary);
+	color: var(--text-normal);
+	font-size: var(--font-ui-small, 0.9em);
+}
+
+.sign-chart-error .sc-error-title {
+	color: var(--text-error, var(--color-red));
+	font-weight: 600;
+	margin-bottom: 0.4em;
+}
+
+.sign-chart-error .sc-error-hint {
+	color: var(--text-muted);
+}
+
+.sign-chart-error .sc-error-example {
+	margin: 0.3em 0 0;
+	padding: 0.5em 0.75em;
+	background: var(--code-background, var(--background-primary-alt));
+	border-radius: var(--radius-s, 4px);
+	font-family: var(--font-monospace);
+	font-size: 0.95em;
+	white-space: pre;
+	overflow-x: auto;
+}
+
+@media print {
+	.sign-chart .sc-grid {
+		border-color: #000;
+	}
+	.sign-chart .sc-clickable:hover {
+		background: none;
+	}
+}
